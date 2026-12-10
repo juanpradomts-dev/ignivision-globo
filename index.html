@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080f">
+<title>Ignivision — Atlas de focos de calor</title>
+<meta name="description" content="Globo 3D con los focos de calor de NASA FIRMS (MODIS y VIIRS). Apaga un satélite y mira qué pasa con la serie de 20 años.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Lexend+Exa:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="lienzo" data-t-aria="lienzo" aria-label="Globo terrestre con focos de calor. Arrastra para girar, rueda para acercar."></canvas>
+<div id="etiquetas" aria-hidden="true"></div>
+<div id="tip" role="tooltip" hidden></div>
+
+<header class="marca">
+  <div class="logo" aria-hidden="true"><span></span></div>
+  <div>
+    <h1>Ignivision</h1>
+    <p id="subtitulo">Atlas de focos de calor</p>
+  </div>
+</header>
+
+<div class="buscar">
+  <input id="buscar" type="search" placeholder="Buscar país" autocomplete="off" data-t-aria="buscar" aria-label="Buscar país" aria-controls="sugerencias">
+  <kbd>/</kbd>
+  <ul id="sugerencias" role="listbox" hidden></ul>
+</div>
+
+<aside class="panel izq" id="panelIzq">
+  <section class="heroe" aria-live="polite">
+    <div class="cifra"><span id="cifra">—</span><small id="unidad">focos · 7 días</small></div>
+    <div class="linea-cambio" id="cambio"></div>
+    <div class="sensor" role="group" data-t-aria="sensor" aria-label="Sensor">
+      <button type="button" data-sensor="modis" aria-pressed="true">MODIS <em>1 km</em></button>
+      <button type="button" data-sensor="viirs" aria-pressed="false">VIIRS <em>375 m</em></button>
+    </div>
+    <div id="aviso" class="aviso" hidden></div>
+  </section>
+
+  <section class="bloque" id="bloqueSerie">
+    <h2 id="tituloSerie">MODIS mundial · focos por mes</h2>
+    <div id="serie" class="grafico"></div>
+  </section>
+
+  <section class="bloque" id="bloqueLista">
+    <h2 id="tituloLista">Dónde hay más focos</h2>
+    <ol id="lista" class="lista"></ol>
+  </section>
+
+  <section class="bloque" id="detalle" hidden></section>
+
+  <section class="bloque satelites">
+    <h2><span data-t="satelites">Satélites</span> <span class="nota" data-t="clicApagar">clic para apagar</span></h2>
+    <div class="sats" id="sats"></div>
+  </section>
+</aside>
+
+<aside class="panel der" id="panelDer">
+  <section class="contadores" id="contadores"></section>
+  <section class="bloque escenarios">
+    <h2 data-t="escenarios">Escenarios</h2>
+    <ul id="escenarios"></ul>
+  </section>
+</aside>
+
+<div class="tiempo" id="tiempo" hidden>
+  <button type="button" id="play" aria-label="Pausar">❚❚</button>
+  <input type="range" id="mes" min="0" max="131" value="0" data-t-aria="mes" aria-label="Mes">
+  <output id="mesTxt"></output>
+</div>
+
+<div class="controles">
+  <button type="button" id="alejar" data-t-aria="alejar" aria-label="Alejar">−</button>
+  <button type="button" id="acercar" data-t-aria="acercar" aria-label="Acercar">+</button>
+  <button type="button" id="reiniciar" data-t="reiniciar">Volver al inicio</button>
+  <button type="button" id="abrirMetodo" data-t="metodo">Método y fuentes</button>
+  <button type="button" id="idioma" lang="en">EN</button>
+</div>
+
+<dialog id="metodo">
+  <form method="dialog"><button class="cerrar" data-t-aria="cerrar" aria-label="Cerrar">×</button></form>
+  <div id="metodoTxt"></div>
+</dialog>
+
+<div id="cargando" class="cargando">Cargando datos de NASA FIRMS… · Loading NASA FIRMS data…</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
